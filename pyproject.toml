@@ -78,7 +78,7 @@ betfair = ["betfair-parser==0.19.1"] # Pinned to 0.19.1 for stability
 ib = [
   "defusedxml>=0.7.1,<1.0.0; python_version < '3.14'",
   "nautilus-ibapi==10.45.1; python_version < '3.14'",
-  "protobuf==5.29.5; python_version < '3.14'", # Pinned to 5.29.5 (fixes GHSA-8qvm-5x2c-j2w7)
+  "protobuf==5.29.6; python_version < '3.14'", # Pinned to 5.29.6 (fixes GHSA-8qvm-5x2c-j2w7, GHSA-7gcm-g887-7qv7 / CVE-2026-0994)
 ]
 docker = ["docker>=7.1.0,<8.0.0"]
 polymarket = ["py-clob-client-v2>=1.0.0,<2.0.0"]
@@ -102,12 +102,12 @@ dev = [
 test = [
   "aiohttp==3.13.5,<4.0.0", # Pinned to 3.13.5 for stability
   "coverage>=7.13.5,<8.0.0",
-  "pytest>=7.4.4,<8.0.0", # Intentionally held at 7.x
+  "pytest>=9.0.3,<10.0.0", # Updated to 9.0.3+ (fixes CVE-2025-71176 / GHSA-6w46-j5rx-g56g)
   "pytest-aiohttp>=1.1.0,<2.0.0",
-  "pytest-asyncio==0.23.8", # Pinned to 0.23.8 for stability
-  "pytest-benchmark==5.0.1", # Pinned to 5.0.1 due pytest 8.x requirement
-  "pytest-codspeed==4.3.0", # Pinned to 4.3.0 for stability
-  "pytest-cov==6.3.0", # Pinned to 6.3.0 due pytest 8.x requirement
+  "pytest-asyncio>=1.3.0,<2.0.0", # Updated for pytest 9.x compatibility
+  "pytest-benchmark>=5.2.3,<6.0.0", # Updated for pytest 9.x compatibility
+  "pytest-codspeed>=4.5.0,<5.0.0", # Updated for pytest 9.x compatibility
+  "pytest-cov>=7.1.0,<8.0.0", # Updated for pytest 9.x compatibility
   "pytest-mock>=3.15.1,<4.0.0",
   "pytest-rerunfailures>=16.1,<17.0.0",
   "pytest-xdist[psutil]>=3.8.0,<4.0.0",
